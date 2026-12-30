@@ -20,6 +20,9 @@ export default function Education() {
         </div>
         <span className="c-education-card__badge">{t('education.date')}</span>
       </motion.div>
+
+      <h3 className="c-section-heading" style={{ margin: '2rem 0 1rem' }}>{t('education.languagesTitle')}</h3>
+      <p style={{ color: 'var(--text-secondary)', margin: 0 }}>{t('education.languages')}</p>
     </div>
   );
 }

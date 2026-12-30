@@ -10,22 +10,28 @@ import cvEn from '../assets/Curriculum_EN.pdf';
 import Experience from '../components/Experience';
 import Education from '../components/Education';
 
+type HighlightGroup = { title: string; items: string[] };
+
 function HighlightsList() {
   const { t } = useTranslation();
-  const items = t('home.highlights', { returnObjects: true }) as string[];
+  const groups = t('home.highlights', { returnObjects: true }) as HighlightGroup[];
 
   return (
-    <div className="c-highlights">
-      <h4 className="c-highlights__title">{t('home.highlightsTitle')}</h4>
-      <ul className="c-highlights__list">
-        {items.map((item, i) => (
-          <li key={item} className="c-highlights__item">
-            <span className="c-highlights__number">{String(i + 1).padStart(2, '0')}</span>
-            <p className="c-highlights__text">{item}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <>
+      {groups.map((group) => (
+        <div key={group.title} className="c-highlights">
+          <h4 className="c-highlights__title">{group.title}</h4>
+          <ul className="c-highlights__list">
+            {group.items.map((item, i) => (
+              <li key={item} className="c-highlights__item">
+                <span className="c-highlights__number">{String(i + 1).padStart(2, '0')}</span>
+                <p className="c-highlights__text">{item}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </>
   );
 }
 
@@ -127,7 +133,7 @@ export default function Home() {
           className="c-content-panel"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.5 }}
         >
           <HighlightsList />

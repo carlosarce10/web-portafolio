@@ -9,23 +9,32 @@
   },
   "home": {
     "title": "Hi, I'm",
-    "role": "Frontend Engineer | Vue.js Specialist",
-    "subtitle": "Frontend Engineer with 4+ years building scalable web applications, specialized in Vue.js and modern frontend architectures. Expert in Vue 2 → Vue 3 migrations, Composition API, Pinia and Screaming Architecture. I use AI tools to accelerate development and code optimization.",
+    "role": "Frontend Engineer | Vue 3 · React · JS & TS · AI-assisted development · Frontend standards & quality",
+    "subtitle": "Frontend Engineer with 5+ years in enterprise web applications with Vue 3, TypeScript and JavaScript, and React in recent projects. Frontend architecture, design systems, automated testing and CI/CD. Pioneer of AI-assisted development at Ikusi with Claude Code, MCP and agents.",
     "ctaProjects": "View Projects",
     "download": "Download CV",
     "ctaDownload": "Simulated CV download",
     "pitchTitle": "Looking for someone for your next project?",
-    "pitchBody": "I focus on building fast, accessible products with polished UX using Vue 3, React, TypeScript and scalable frontend architectures.",
+    "pitchBody": "I build fast, accessible and maintainable frontends with Vue 3, TypeScript and scalable architectures, backed by design systems, CI that blocks tech debt and AI-assisted development workflows.",
     "pitchCta": "Let's Talk",
-    "highlightsTitle": "Technical Highlights",
     "highlights": [
-      "Frontend architecture based on Screaming Architecture",
-      "Vue 2 to Vue 3 migration",
-      "Composition API and Pinia implementation",
-      "Reusable component development",
-      "REST API integration",
-      "Project structure and scalability optimization",
-      "AI tools for code generation and optimization"
+      {
+        "title": "AI-assisted development",
+        "items": [
+          "Created 6 Claude Code skills used by the entire frontend team (3 people): endpoint integration, bugs, scaffolding, conventions, Jira issues and in-browser QA with risk-based reporting. Their plugin for the internal marketplace is in progress.",
+          "Designed the AI agent context (context engineering) for 3 frontends, a structure adopted by 5 people: per-layer rules, product document and decision log.",
+          "Developed the corporate Vue 3 + TypeScript + Vite template, with Screaming Architecture and BEMIT, the base for new projects and optimized for AI code generation.",
+          "Published frontend-standards, an open source Claude Code plugin for Vue and React: 34 rules, 8 skills, hooks and lint presets, with tests and CI."
+        ]
+      },
+      {
+        "title": "Platform engineering & frontend standards",
+        "items": [
+          "Frontend standards: unified the stack, architecture and conventions of 2 products in a single repo, with 25 prioritized improvements across both.",
+          "Documentation as code: validated in CI on every push and PR, with nightly detection of notes that have drifted from the repos.",
+          "Design system: defined Ikusi's and rolled it out to 3 products and 2 themes (light and dark), with design tokens, lint rules, drift control, contrast tests and a palette validated for color blindness."
+        ]
+      }
     ]
   },
   "skills": {
@@ -33,27 +42,31 @@
     "categories": [
       {
         "title": "Frontend",
-        "items": ["Vue.js", "React", "JavaScript", "TypeScript", "HTML5", "CSS3", "SCSS"]
+        "items": ["Vue.js 3", "Composition API", "TypeScript", "JavaScript (ES6+)", "React", "TanStack Query", "React Hook Form", "React Aria", "Zod", "HTML5", "CSS3", "SCSS"]
       },
       {
-        "title": "Frameworks & UI",
-        "items": ["Vuetify", "Quasar", "Bootstrap", "Semantic UI"]
+        "title": "UI & Visualization",
+        "items": ["Vuetify 3/4", "Chart.js", "Quasar", "Bootstrap", "Semantic UI", "jsPDF", "ExcelJS"]
       },
       {
-        "title": "State Management & Architecture",
-        "items": ["Vuex", "Pinia", "Composition API", "Vue Router", "Screaming Architecture", "MVC", "Clean Architecture"]
+        "title": "State & Architecture",
+        "items": ["Pinia", "Vuex", "Vue Router", "Axios", "Vite", "Vue CLI/Webpack", "Screaming Architecture", "Clean Architecture", "MVC", "BEMIT (BEM + ITCSS)", "Design tokens"]
       },
       {
-        "title": "Backend",
-        "items": ["Node.js", "Express", "MySQL", "MongoDB", "Python"]
+        "title": "Quality & CI/CD",
+        "items": ["Vitest", "Vue Test Utils", "Playwright", "axe (accessibility)", "ESLint", "Stylelint", "Prettier", "vue-tsc", "husky + lint-staged", "GitHub Actions", "Dependabot"]
       },
       {
-        "title": "Tools",
-        "items": ["GitHub", "GitLab", "Bitbucket", "Postman", "Figma", "Jira", "Trello"]
+        "title": "AI & Automation",
+        "items": ["Claude Code", "Skills & plugins", "Agent context design", "Claude Design", "Prompt engineering", "MCP", "n8n", "OpenClaw", "Make"]
       },
       {
-        "title": "Methodologies",
-        "items": ["SCRUM", "Trunk-based development", "BEMIT"]
+        "title": "Backend & Data",
+        "items": ["Node.js", "Express", "MySQL", "PostgreSQL", "MongoDB", "Firebase", "Python", "REST APIs", "OpenAPI"]
+      },
+      {
+        "title": "Tools & Methodologies",
+        "items": ["Git", "GitHub", "GitLab", "Bitbucket", "Docker", "Conventional Commits", "Gitflow", "Trunk-based development", "Jira", "Figma", "Postman", "Obsidian", "SCRUM"]
       }
     ]
   },
@@ -63,40 +76,155 @@
       "ikusi": {
         "role": "Frontend Engineer",
         "date": "March 2024 – Present",
-        "company": "IKUSI S.A. de C.V.",
-        "desc": "Responsible for frontend development and architecture in enterprise web systems. Led migration from Vue 2 to Vue 3 using Composition API, Pinia and Vite. Designed project structure applying Screaming Architecture. Built reusable components with Vuetify 3 and managed version control via GitHub. Used AI tools to accelerate development. SCRUM methodology with Jira."
+        "company": "IKUSI S.A. de C.V. · Remote, Mexico",
+        "groups": [
+          {
+            "title": "Intelligence (IKS)",
+            "desc": "Multi-tenant observability platform for clients' network infrastructure, built with Vue 3, JavaScript and Vuetify 3.",
+            "items": [
+              "Responsible for the frontend architecture and for code review of 2 developers: network and SLA monitoring, vendor integrations and dashboards with an AI assistant.",
+              "Led the migration of 11 modules from Vue 2 to Vue 3 (Composition API, Pinia) without interrupting production.",
+              "Introduced the unit test suite with Vitest and Vue Test Utils.",
+              "Unified dashboard PDF export in a shared exporter, eliminating duplicated code.",
+              "Remediated critical npm (supply chain) vulnerabilities in production and evaluated the Vuetify 3→4 migration."
+            ]
+          },
+          {
+            "title": "Elkar (IkusiCloud intranet)",
+            "desc": "ITIL services quoting tool and business modules with Vue 3, TypeScript, Vite and Vuetify.",
+            "items": [
+              "Reduced TypeScript and ESLint debt to zero and set up CI in GitHub Actions with 7 checks per change: tests, build, formatting, lint, styles, types and E2E.",
+              "Implemented Playwright E2E for 100% of the routes in 2 themes, with a mocked API; every new route joins the suite automatically.",
+              "Automated continuous deployment (CD) to DEV with Docker and Nginx, only after CI passes."
+            ]
+          }
+        ]
       },
       "taag": {
         "role": "Frontend Web Developer",
         "date": "November 2022 – March 2024",
         "company": "TAAG Genetics S.A. de C.V.",
-        "desc": "Web interface development using Vue 2 and Vuetify. REST API integration with Axios and AJAX. Implemented Vuex, Vue Router and i18n for multilanguage support. Mockup design in Figma and API testing with Postman."
+        "groups": [
+          {
+            "items": [
+              "Developed web interfaces for biotech platforms with Vue 2, Vuetify and Vuex, consuming REST APIs with Axios.",
+              "Implemented internationalization (i18n) in 2 languages, expanding the product to English- and Spanish-speaking markets.",
+              "Designed mockups and prototypes in Figma and validated API contracts with Postman, reducing rework between design and development."
+            ]
+          }
+        ]
       },
       "tdm": {
         "role": "Fullstack Web Developer",
         "date": "October 2021 – November 2022",
         "company": "TDM Internacional S.A. de C.V.",
-        "desc": "Web application development with Vue 2 and TypeScript. Backend services with Node.js, Express and node-postgres. Version control via Bitbucket with trunk-based development. Applied Clean Architecture and MVC pattern."
+        "groups": [
+          {
+            "items": [
+              "Developed fullstack web applications with Vue 2 + TypeScript on the frontend and Node.js/Express + PostgreSQL on the backend, applying Clean Architecture and MVC.",
+              "Worked with trunk-based development on Bitbucket, maintaining continuous integration and frequent releases."
+            ]
+          }
+        ]
       },
       "exos": {
         "role": "Frontend Web Developer",
         "date": "August 2020 – January 2021",
         "company": "EXOS Technology S.A. de C.V.",
-        "desc": "Responsive interface development with Quasar Framework (mobile-first). Form validation with Vuelidate and API consumption with Axios. Version control with GitHub and task management with Trello under SCRUM."
+        "groups": [
+          {
+            "items": [
+              "Built responsive mobile-first interfaces with Quasar Framework, form validation with Vuelidate and API consumption with Axios, under SCRUM."
+            ]
+          }
+        ]
+      },
+      "planisimple": {
+        "role": "Frontend Developer",
+        "date": "November 2026 – Present · In development",
+        "company": "PlaniSimple (generative AI for teachers), freelance",
+        "groups": [
+          {
+            "items": [
+              "Developed 11 AI tools in React, TypeScript, Vite, TanStack Query, React Hook Form, Zod and React Aria, with a REST API typed from OpenAPI.",
+              "Built a suite of more than 400 automated tests (unit, E2E and accessibility) with Vitest, Playwright and axe."
+            ]
+          }
+        ]
+      },
+      "brimmer": {
+        "role": "Developer",
+        "date": "October 2026 · Team of two",
+        "company": "Colegio Brimmer, freelance",
+        "groups": [
+          {
+            "items": [
+              "Production website (Vue 3, TypeScript, Firebase): shipped 3 releases, fixed 14 bugs and brought contrast up to WCAG AA.",
+              "Point of sale (Vue 3, Node.js, PostgreSQL): developed express checkout, camera scanning, a dashboard by period and part of the API."
+            ]
+          }
+        ]
+      },
+      "wotafak": {
+        "role": "Co-founder & Developer",
+        "date": "2024 – Present",
+        "company": "Wotafak23 (sneakers & apparel e-commerce)",
+        "groups": [
+          {
+            "items": [
+              "Built the online store (wotafak23.com), with a weekly catalog and orders via WhatsApp.",
+              "Automated 28 posts per week on Instagram and Facebook, plus the store catalog, in a single pipeline with an AI agent, n8n, Meta Graph API and a custom MCP server with 5 tools."
+            ]
+          }
+        ]
       },
       "freelance": {
         "role": "Creative Developer / Brand Designer",
-        "date": "2024 – Present",
+        "date": "2025 – Present",
         "company": "Freelance",
-        "desc": "Visual identity development, branding and logo design for independent clients. Creation of advertising materials using Figma and generative AI tools. Integration of visual design and technology to build modern, compelling brand identities."
+        "groups": [
+          {
+            "items": [
+              "Create visual identities, branding and advertising with Figma and generative AI."
+            ]
+          }
+        ]
+      },
+      "agent": {
+        "role": "Creator & Developer",
+        "date": "2026 – Present",
+        "company": "Personal knowledge & ideas agent",
+        "groups": [
+          {
+            "items": [
+              "Built an agent that captures ideas, connects them to each other and stores them as Zettelkasten notes."
+            ]
+          }
+        ]
+      },
+      "shorts": {
+        "role": "Creator & Developer",
+        "date": "2026 – Present",
+        "company": "Shorts, video editing agent",
+        "groups": [
+          {
+            "items": [
+              "Built a Python pipeline that edits video end to end: voice-based cutting, subtitles and delivery to Google Drive, with whisper.cpp and ffmpeg.",
+              "Cut input tokens by 87% when resuming a conversation (from about 135,000 to 17,600)."
+            ]
+          }
+        ]
       }
-    }
+    },
+    "venturesTitle": "Projects & Ventures"
   },
   "education": {
     "title": "Education",
     "degree": "Software Management and Development Engineering",
     "school": "Universidad Tecnológica Emiliano Zapata",
-    "date": "2018 – 2022"
+    "date": "2018 – 2022",
+    "languagesTitle": "Languages",
+    "languages": "Spanish (native) · English (intermediate, B1)"
   },
   "projects": {
     "p1": {

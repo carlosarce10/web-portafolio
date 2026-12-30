@@ -9,23 +9,32 @@
   },
   "home": {
     "title": "Hola, soy",
-    "role": "Frontend Engineer | Vue.js Specialist",
-    "subtitle": "Frontend Engineer con más de 4 años de experiencia desarrollando aplicaciones web escalables, especializado en Vue.js y arquitecturas frontend modernas. Experto en migraciones Vue 2 → Vue 3, Composition API, Pinia y Screaming Architecture. Uso herramientas de IA para acelerar el desarrollo y la optimización de código.",
+    "role": "Frontend Engineer | Vue 3 · React · JS y TS · Desarrollo asistido por IA · Estándares y calidad de frontend",
+    "subtitle": "Frontend Engineer con más de 5 años en aplicaciones web empresariales con Vue 3, TypeScript y JavaScript, y React en proyectos recientes. Arquitectura frontend, design systems, testing automatizado y CI/CD. Pionero del desarrollo asistido por IA en Ikusi con Claude Code, MCP y agentes.",
     "ctaProjects": "Ver Proyectos",
     "download": "Descargar CV",
     "ctaDownload": "Descarga simulada del CV",
     "pitchTitle": "¿Buscas a alguien para tu próximo proyecto?",
-    "pitchBody": "Me enfoco en crear productos rápidos, accesibles y con una UX pulida, usando Vue 3, React, TypeScript y arquitecturas frontend escalables.",
+    "pitchBody": "Construyo frontends rápidos, accesibles y mantenibles con Vue 3, TypeScript y arquitecturas escalables, respaldados por sistemas de diseño, CI que bloquea la deuda y flujos de desarrollo asistidos por IA.",
     "pitchCta": "Hablemos",
-    "highlightsTitle": "Technical Highlights",
     "highlights": [
-      "Arquitectura frontend basada en Screaming Architecture",
-      "Migración de Vue 2 a Vue 3",
-      "Implementación de Composition API y Pinia",
-      "Desarrollo de componentes reutilizables",
-      "Integración con APIs REST",
-      "Optimización de estructura y escalabilidad de proyectos",
-      "Uso de IA para generación y optimización de código"
+      {
+        "title": "Desarrollo asistido por IA",
+        "items": [
+          "Creé 6 skills de Claude Code que usa todo el equipo frontend (3 personas): integración de endpoints, bugs, scaffolding, convenciones, issues de Jira y QA en navegador con reporte por riesgo. En curso, su plugin para el marketplace interno.",
+          "Diseñé el contexto para agentes de IA (context engineering) de 3 frontends, estructura adoptada por 5 personas: reglas por capa, documento de producto y registro de decisiones.",
+          "Desarrollé el template corporativo en Vue 3 + TypeScript + Vite, con Screaming Architecture y BEMIT, base de nuevos proyectos y optimizado para generar código con IA.",
+          "Publiqué frontend-standards, plugin open source de Claude Code para Vue y React: 34 reglas, 8 skills, hooks y presets de lint, con tests y CI."
+        ]
+      },
+      {
+        "title": "Ingeniería de plataforma y estándares frontend",
+        "items": [
+          "Estándares frontend: unifiqué stack, arquitectura y convenciones de 2 productos en un solo repo, con 25 mejoras priorizadas entre ambos.",
+          "Documentación como código: la validé en CI en cada push y PR, con detección nocturna de notas desfasadas frente a los repos.",
+          "Design system: definí el de Ikusi y lo llevé a 3 productos y 2 temas (claro y oscuro), con design tokens, reglas de lint, control de deriva, tests de contraste y paleta validada para daltonismo."
+        ]
+      }
     ]
   },
   "skills": {
@@ -33,27 +42,31 @@
     "categories": [
       {
         "title": "Frontend",
-        "items": ["Vue.js", "React", "JavaScript", "TypeScript", "HTML5", "CSS3", "SCSS"]
+        "items": ["Vue.js 3", "Composition API", "TypeScript", "JavaScript (ES6+)", "React", "TanStack Query", "React Hook Form", "React Aria", "Zod", "HTML5", "CSS3", "SCSS"]
       },
       {
-        "title": "Frameworks & UI",
-        "items": ["Vuetify", "Quasar", "Bootstrap", "Semantic UI"]
+        "title": "UI y visualización",
+        "items": ["Vuetify 3/4", "Chart.js", "Quasar", "Bootstrap", "Semantic UI", "jsPDF", "ExcelJS"]
       },
       {
-        "title": "State Management & Architecture",
-        "items": ["Vuex", "Pinia", "Composition API", "Vue Router", "Screaming Architecture", "MVC", "Clean Architecture"]
+        "title": "Estado y arquitectura",
+        "items": ["Pinia", "Vuex", "Vue Router", "Axios", "Vite", "Vue CLI/Webpack", "Screaming Architecture", "Clean Architecture", "MVC", "BEMIT (BEM + ITCSS)", "Design tokens"]
       },
       {
-        "title": "Backend",
-        "items": ["Node.js", "Express", "MySQL", "MongoDB", "Python"]
+        "title": "Calidad y CI/CD",
+        "items": ["Vitest", "Vue Test Utils", "Playwright", "axe (accesibilidad)", "ESLint", "Stylelint", "Prettier", "vue-tsc", "husky + lint-staged", "GitHub Actions", "Dependabot"]
       },
       {
-        "title": "Tools",
-        "items": ["GitHub", "GitLab", "Bitbucket", "Postman", "Figma", "Jira", "Trello"]
+        "title": "IA y automatización",
+        "items": ["Claude Code", "Skills y plugins", "Diseño de contexto para agentes", "Claude Design", "Prompt engineering", "MCP", "n8n", "OpenClaw", "Make"]
       },
       {
-        "title": "Methodologies",
-        "items": ["SCRUM", "Trunk-based development", "BEMIT"]
+        "title": "Backend y datos",
+        "items": ["Node.js", "Express", "MySQL", "PostgreSQL", "MongoDB", "Firebase", "Python", "APIs REST", "OpenAPI"]
+      },
+      {
+        "title": "Herramientas y metodologías",
+        "items": ["Git", "GitHub", "GitLab", "Bitbucket", "Docker", "Conventional Commits", "Gitflow", "Trunk-based development", "Jira", "Figma", "Postman", "Obsidian", "SCRUM"]
       }
     ]
   },
@@ -63,40 +76,155 @@
       "ikusi": {
         "role": "Frontend Engineer",
         "date": "Marzo 2024 – Presente",
-        "company": "IKUSI S.A. de C.V.",
-        "desc": "Responsable del desarrollo y arquitectura del frontend en sistemas web empresariales. Lideré la migración de Vue 2 a Vue 3 con Composition API, Pinia y Vite. Diseñé la estructura del proyecto aplicando Screaming Architecture. Implementé componentes reutilizables en Vuetify 3 y administré el control de versiones con GitHub. Uso de IA para acelerar desarrollo y refactorización. Metodología SCRUM con Jira."
+        "company": "IKUSI S.A. de C.V. · Remoto, México",
+        "groups": [
+          {
+            "title": "Intelligence (IKS)",
+            "desc": "Plataforma de observabilidad de la infraestructura de red de los clientes, multi-tenant, con Vue 3, JavaScript y Vuetify 3.",
+            "items": [
+              "Responsable de la arquitectura frontend y del code review de 2 desarrolladores: monitoreo de red y SLAs, integraciones con fabricantes y dashboards con asistente de IA.",
+              "Lideré la migración de 11 módulos de Vue 2 a Vue 3 (Composition API, Pinia) sin interrumpir producción.",
+              "Introduje la suite de tests unitarios con Vitest y Vue Test Utils.",
+              "Unifiqué la exportación a PDF de los dashboards en un exporter compartido, eliminando código duplicado.",
+              "Remedié vulnerabilidades críticas de npm (supply chain) en producción y evalué la migración Vuetify 3→4."
+            ]
+          },
+          {
+            "title": "Elkar (intranet IkusiCloud)",
+            "desc": "Cotizador de servicios ITIL y módulos de negocio con Vue 3, TypeScript, Vite y Vuetify.",
+            "items": [
+              "Reduje a cero la deuda de TypeScript y ESLint y monté el CI en GitHub Actions con 7 validaciones por cambio: tests, build, formato, lint, estilos, tipos y E2E.",
+              "Implementé E2E con Playwright para el 100 % de las rutas en 2 temas, con API simulada; cada ruta nueva entra sola a la suite.",
+              "Automaticé el despliegue continuo (CD) a DEV con Docker y Nginx, sólo tras CI en verde."
+            ]
+          }
+        ]
       },
       "taag": {
         "role": "Frontend Web Developer",
         "date": "Noviembre 2022 – Marzo 2024",
         "company": "TAAG Genetics S.A. de C.V.",
-        "desc": "Desarrollo de interfaces web con Vue 2 y Vuetify. Integración de APIs REST con Axios y AJAX. Implementación de Vuex, Vue Router e i18n para soporte multilenguaje. Diseño de mockups en Figma y pruebas de APIs con Postman."
+        "groups": [
+          {
+            "items": [
+              "Desarrollé interfaces web para plataformas de biotecnología con Vue 2, Vuetify y Vuex, consumiendo APIs REST con Axios.",
+              "Implementé internacionalización (i18n) en 2 idiomas, ampliando el producto a mercados de habla inglesa y española.",
+              "Diseñé mockups y prototipos en Figma y validé contratos de API con Postman, reduciendo retrabajo entre diseño y desarrollo."
+            ]
+          }
+        ]
       },
       "tdm": {
         "role": "Fullstack Web Developer",
         "date": "Octubre 2021 – Noviembre 2022",
         "company": "TDM Internacional S.A. de C.V.",
-        "desc": "Desarrollo de aplicaciones web con Vue 2 y TypeScript. Servicios backend con Node.js, Express y node-postgres. Gestión de versiones con Bitbucket (trunk-based development). Aplicación de Clean Architecture y patrón MVC."
+        "groups": [
+          {
+            "items": [
+              "Desarrollé aplicaciones web fullstack con Vue 2 + TypeScript en frontend y Node.js/Express + PostgreSQL en backend, aplicando Clean Architecture y MVC.",
+              "Trabajé con trunk-based development en Bitbucket, manteniendo integración continua y entregas frecuentes."
+            ]
+          }
+        ]
       },
       "exos": {
         "role": "Frontend Web Developer",
         "date": "Agosto 2020 – Enero 2021",
         "company": "EXOS Technology S.A. de C.V.",
-        "desc": "Desarrollo de interfaces responsivas con Quasar Framework (mobile-first). Validación de formularios con Vuelidate y consumo de APIs con Axios. Control de versiones con GitHub y gestión de tareas con Trello bajo SCRUM."
+        "groups": [
+          {
+            "items": [
+              "Construí interfaces responsivas mobile-first con Quasar Framework, validación de formularios con Vuelidate y consumo de APIs con Axios, bajo metodología SCRUM."
+            ]
+          }
+        ]
+      },
+      "planisimple": {
+        "role": "Frontend Developer",
+        "date": "Noviembre 2026 – Presente · En desarrollo",
+        "company": "PlaniSimple (IA generativa para docentes), freelance",
+        "groups": [
+          {
+            "items": [
+              "Desarrollé 11 herramientas de IA en React, TypeScript, Vite, TanStack Query, React Hook Form, Zod y React Aria, con API REST tipada desde OpenAPI.",
+              "Construí una suite de más de 400 pruebas automatizadas (unitarias, E2E y de accesibilidad) con Vitest, Playwright y axe."
+            ]
+          }
+        ]
+      },
+      "brimmer": {
+        "role": "Desarrollador",
+        "date": "Octubre 2026 · En equipo de dos",
+        "company": "Colegio Brimmer, freelance",
+        "groups": [
+          {
+            "items": [
+              "Sitio en producción (Vue 3, TypeScript, Firebase): publiqué 3 versiones, corregí 14 bugs y llevé el contraste a WCAG AA.",
+              "Punto de venta (Vue 3, Node.js, PostgreSQL): desarrollé venta exprés, escaneo por cámara, dashboard por periodo y parte de la API."
+            ]
+          }
+        ]
+      },
+      "wotafak": {
+        "role": "Cofundador y desarrollador",
+        "date": "2024 – Presente",
+        "company": "Wotafak23 (e-commerce de sneakers y ropa)",
+        "groups": [
+          {
+            "items": [
+              "Programé la tienda web (wotafak23.com), con catálogo semanal y pedidos por WhatsApp.",
+              "Automaticé 28 publicaciones por semana en Instagram y Facebook, y el catálogo de la tienda, en un solo pipeline con un agente de IA, n8n, Meta Graph API y un servidor MCP propio de 5 herramientas."
+            ]
+          }
+        ]
       },
       "freelance": {
         "role": "Creative Developer / Brand Designer",
-        "date": "2024 – Presente",
+        "date": "2025 – Presente",
         "company": "Freelance",
-        "desc": "Desarrollo de identidad visual, branding y diseño de logotipos para clientes independientes. Creación de material publicitario utilizando Figma y herramientas de IA generativa. Integración de diseño visual y tecnología para identidades de marca modernas y atractivas."
+        "groups": [
+          {
+            "items": [
+              "Creo identidades visuales, branding y publicidad con Figma e IA generativa."
+            ]
+          }
+        ]
+      },
+      "agent": {
+        "role": "Creador y desarrollador",
+        "date": "2026 – Presente",
+        "company": "Agente personal de conocimiento e ideas",
+        "groups": [
+          {
+            "items": [
+              "Construí un agente que captura ideas, las conecta entre sí y las guarda como notas Zettelkasten."
+            ]
+          }
+        ]
+      },
+      "shorts": {
+        "role": "Creador y desarrollador",
+        "date": "2026 – Presente",
+        "company": "Shorts, agente de edición de video",
+        "groups": [
+          {
+            "items": [
+              "Programé un pipeline en Python que edita video de punta a punta: corte por voz, subtítulos y entrega en Google Drive, con whisper.cpp y ffmpeg.",
+              "Reduje 87 % los tokens de entrada al retomar una conversación (de unos 135,000 a 17,600)."
+            ]
+          }
+        ]
       }
-    }
+    },
+    "venturesTitle": "Proyectos y emprendimiento"
   },
   "education": {
     "title": "Educación",
     "degree": "Ingeniería en Gestión y Desarrollo de Software",
     "school": "Universidad Tecnológica Emiliano Zapata",
-    "date": "2018 – 2022"
+    "date": "2018 – 2022",
+    "languagesTitle": "Idiomas",
+    "languages": "Español (nativo) · Inglés (intermedio B1)"
   },
   "projects": {
     "p1": {
