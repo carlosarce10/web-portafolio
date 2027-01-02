@@ -324,8 +324,18 @@ body {
     transition: opacity 0.25s;
   }
 
-  &:hover .c-card__overlay {
+  &:hover .c-card__overlay,
+  &:focus-within .c-card__overlay {
     opacity: 1;
+  }
+
+  // En táctil no hay hover: los botones quedan fijos al pie de la imagen.
+  @media (hover: none) {
+    .c-card__overlay {
+      inset: auto 0 0;
+      padding: 0.6rem;
+      opacity: 1;
+    }
   }
 
   &__body {
