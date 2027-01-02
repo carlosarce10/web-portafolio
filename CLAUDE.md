@@ -2,8 +2,8 @@
 
 Portafolio y CV en línea de Carlos Arce, en español y en inglés, para
 reclutadores y equipos técnicos. Se publica en Netlify subiendo `dist/` a mano.
-Quién lo usa y en qué condiciones irá en `PRODUCT.md`; cómo se ve, en
-`DESIGN.md` (ninguno existe todavía).
+Quién lo usa y en qué condiciones está en `PRODUCT.md`; cómo se ve irá en
+`DESIGN.md`, que aún no existe.
 
 ## Stack
 
