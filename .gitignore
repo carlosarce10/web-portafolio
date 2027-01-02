@@ -8,3 +8,10 @@ node_modules
 
 # System
 .DS_Store
+
+# Claude Code (personal)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Generated
+*.tsbuildinfo

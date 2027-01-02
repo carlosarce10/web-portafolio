@@ -6,7 +6,14 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "lint": "oxlint --type-aware --deny-warnings",
+    "lint:styles": "stylelint \"src/**/*.{scss,css}\" --max-warnings 0",
+    "lint:dead": "knip",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify": "npm run format:check && npm run lint && npm run lint:styles && npm run typecheck && npm run build"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -32,7 +39,13 @@
     "@types/node": "^25.4.0",
     "@types/react": "^18.3.23",
     "@types/react-dom": "^18.3.7",
+    "knip": "^6.59.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "prettier": "^3.10.3",
     "sass": "^1.97.3",
+    "stylelint": "^18.3.0",
+    "stylelint-config-standard-scss": "^18.0.0",
     "typescript": "^5.9.3",
     "vite": "^5.4.21"
   }
