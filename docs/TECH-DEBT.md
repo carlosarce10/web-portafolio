@@ -23,7 +23,7 @@ comando, nunca se estiman.
   carpeta por capa y un parcial por bloque.
 - La escala de letra tiene un token por cada tamaño que ya había (16): se
   consolida al definir la piel en `DESIGN.md`.
-- No hay pruebas automáticas ni CI.
+- No hay pruebas automáticas.
 
 ## Evolución
 

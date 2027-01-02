@@ -32,7 +32,7 @@ un commit aparte.
 
 ### Antes de dar por terminado un cambio
 
-1. `npm run verify` en verde. No hay CI: esta es la única comprobación.
+1. `npm run verify` en verde. Es lo mismo que el CI.
 2. Ningún contador de `docs/TECH-DEBT.md` sube. Un techo nunca se sube
    para que algo pase.
 3. La pantalla, mirada en un navegador en los dos temas y al ancho más angosto
