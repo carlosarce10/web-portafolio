@@ -1,20 +1,22 @@
 import { motion } from 'framer-motion';
-import { TypeAnimation } from 'react-type-animation';
-import { useNavigate } from 'react-router';
-import { Container } from '@/components/ui/Container';
-import { Button } from '@/components/ui/Button';
 import { useTranslation } from 'react-i18next';
-import avatar from '@/assets/img/yo.png';
-import cvEs from '@/assets/Curriculum.pdf';
+import { useNavigate } from 'react-router';
+import { TypeAnimation } from 'react-type-animation';
 import cvEn from '@/assets/Curriculum_EN.pdf';
-import { Experience } from '@/components/Experience';
+import cvEs from '@/assets/Curriculum.pdf';
+import avatar from '@/assets/img/yo.png';
 import { Education } from '@/components/Education';
+import { Experience } from '@/components/Experience';
+import { Button } from '@/components/ui/Button';
+import { Container } from '@/components/ui/Container';
 
 type HighlightGroup = { title: string; items: string[] };
 
 function HighlightsList() {
   const { t } = useTranslation();
-  const groups = t('home.highlights', { returnObjects: true }) as HighlightGroup[];
+  const groups = t('home.highlights', {
+    returnObjects: true,
+  }) as HighlightGroup[];
 
   return (
     <>
@@ -24,7 +26,9 @@ function HighlightsList() {
           <ul className="c-highlights__list">
             {group.items.map((item, i) => (
               <li key={item} className="c-highlights__item">
-                <span className="c-highlights__number">{String(i + 1).padStart(2, '0')}</span>
+                <span className="c-highlights__number">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 <p className="c-highlights__text">{item}</p>
               </li>
             ))}
@@ -37,15 +41,15 @@ function HighlightsList() {
 
 export function Home() {
   const { t, i18n } = useTranslation();
-  const navigate    = useNavigate();
-  const isEs        = i18n.language.startsWith('es');
+  const navigate = useNavigate();
+  const isEs = i18n.language.startsWith('es');
 
   const handleDownloadCV = () => {
-    const url      = isEs ? cvEs : cvEn;
+    const url = isEs ? cvEs : cvEn;
     const filename = isEs ? 'Carlos_Arce_CV_ES.pdf' : 'Carlos_Arce_CV_EN.pdf';
-    const link     = document.createElement('a');
-    link.href      = url;
-    link.download  = filename;
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
     link.click();
   };
 
@@ -100,7 +104,9 @@ export function Home() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
           >
-            <Button onClick={() => void navigate('/projects')}>{t('home.ctaProjects')}</Button>
+            <Button onClick={() => void navigate('/projects')}>
+              {t('home.ctaProjects')}
+            </Button>
             <Button variant="secondary" onClick={handleDownloadCV}>
               {t('home.download')}
             </Button>
@@ -143,7 +149,9 @@ export function Home() {
           <div className="c-pitch">
             <h3 className="c-pitch__title">{t('home.pitchTitle')}</h3>
             <p className="c-pitch__body">{t('home.pitchBody')}</p>
-            <Button onClick={() => void navigate('/contact')}>{t('home.pitchCta')}</Button>
+            <Button onClick={() => void navigate('/contact')}>
+              {t('home.pitchCta')}
+            </Button>
           </div>
         </motion.div>
       </Container>

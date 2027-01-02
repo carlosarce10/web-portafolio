@@ -42,31 +42,110 @@
     "categories": [
       {
         "title": "Frontend",
-        "items": ["Vue.js 3", "Composition API", "TypeScript", "JavaScript (ES6+)", "React", "TanStack Query", "React Hook Form", "React Aria", "Zod", "HTML5", "CSS3", "SCSS"]
+        "items": [
+          "Vue.js 3",
+          "Composition API",
+          "TypeScript",
+          "JavaScript (ES6+)",
+          "React",
+          "TanStack Query",
+          "React Hook Form",
+          "React Aria",
+          "Zod",
+          "HTML5",
+          "CSS3",
+          "SCSS"
+        ]
       },
       {
         "title": "UI & Visualization",
-        "items": ["Vuetify 3/4", "Chart.js", "Quasar", "Bootstrap", "Semantic UI", "jsPDF", "ExcelJS"]
+        "items": [
+          "Vuetify 3/4",
+          "Chart.js",
+          "Quasar",
+          "Bootstrap",
+          "Semantic UI",
+          "jsPDF",
+          "ExcelJS"
+        ]
       },
       {
         "title": "State & Architecture",
-        "items": ["Pinia", "Vuex", "Vue Router", "Axios", "Vite", "Vue CLI/Webpack", "Screaming Architecture", "Clean Architecture", "MVC", "BEMIT (BEM + ITCSS)", "Design tokens"]
+        "items": [
+          "Pinia",
+          "Vuex",
+          "Vue Router",
+          "Axios",
+          "Vite",
+          "Vue CLI/Webpack",
+          "Screaming Architecture",
+          "Clean Architecture",
+          "MVC",
+          "BEMIT (BEM + ITCSS)",
+          "Design tokens"
+        ]
       },
       {
         "title": "Quality & CI/CD",
-        "items": ["Vitest", "Vue Test Utils", "Playwright", "axe (accessibility)", "ESLint", "Stylelint", "Prettier", "vue-tsc", "husky + lint-staged", "GitHub Actions", "Dependabot"]
+        "items": [
+          "Vitest",
+          "Vue Test Utils",
+          "Playwright",
+          "axe (accessibility)",
+          "ESLint",
+          "Stylelint",
+          "Prettier",
+          "vue-tsc",
+          "husky + lint-staged",
+          "GitHub Actions",
+          "Dependabot"
+        ]
       },
       {
         "title": "AI & Automation",
-        "items": ["Claude Code", "Skills & plugins", "Agent context design", "Claude Design", "Prompt engineering", "MCP", "n8n", "OpenClaw", "Make"]
+        "items": [
+          "Claude Code",
+          "Skills & plugins",
+          "Agent context design",
+          "Claude Design",
+          "Prompt engineering",
+          "MCP",
+          "n8n",
+          "OpenClaw",
+          "Make"
+        ]
       },
       {
         "title": "Backend & Data",
-        "items": ["Node.js", "Express", "MySQL", "PostgreSQL", "MongoDB", "Firebase", "Python", "REST APIs", "OpenAPI"]
+        "items": [
+          "Node.js",
+          "Express",
+          "MySQL",
+          "PostgreSQL",
+          "MongoDB",
+          "Firebase",
+          "Python",
+          "REST APIs",
+          "OpenAPI"
+        ]
       },
       {
         "title": "Tools & Methodologies",
-        "items": ["Git", "GitHub", "GitLab", "Bitbucket", "Docker", "Conventional Commits", "Gitflow", "Trunk-based development", "Jira", "Figma", "Postman", "Obsidian", "SCRUM"]
+        "items": [
+          "Git",
+          "GitHub",
+          "GitLab",
+          "Bitbucket",
+          "Docker",
+          "Conventional Commits",
+          "Gitflow",
+          "Trunk-based development",
+          "Jira",
+          "Figma",
+          "Postman",
+          "Obsidian",
+          "SCRUM"
+        ]
       }
     ]
   },

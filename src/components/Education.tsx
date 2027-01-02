@@ -1,5 +1,5 @@
-import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 export function Education() {
   const { t } = useTranslation();
@@ -21,7 +21,9 @@ export function Education() {
         <span className="c-education-card__badge">{t('education.date')}</span>
       </motion.div>
 
-      <h3 className="c-section-heading c-section-heading--compact">{t('education.languagesTitle')}</h3>
+      <h3 className="c-section-heading c-section-heading--compact">
+        {t('education.languagesTitle')}
+      </h3>
       <p className="c-content-panel__note">{t('education.languages')}</p>
     </div>
   );

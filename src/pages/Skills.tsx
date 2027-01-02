@@ -1,6 +1,6 @@
-import { Container } from '@/components/ui/Container';
-import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import { Container } from '@/components/ui/Container';
 
 export function Skills() {
   const { t } = useTranslation();
@@ -26,8 +26,10 @@ export function Skills() {
             >
               <h3 className="c-skills__category">{category.title}</h3>
               <div className="c-skills__tags">
-                {category.items.map(skill => (
-                  <span key={skill} className="c-skills__tag">{skill}</span>
+                {category.items.map((skill) => (
+                  <span key={skill} className="c-skills__tag">
+                    {skill}
+                  </span>
                 ))}
               </div>
             </motion.div>

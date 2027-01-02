@@ -1,20 +1,20 @@
-import { useState } from 'react';
 import { send } from '@emailjs/browser';
-import { Container } from '@/components/ui/Container';
-import { Button } from '@/components/ui/Button';
-import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { contactSchema, type ContactForm } from '@/utils/validations';
-import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/Button';
+import { Container } from '@/components/ui/Container';
+import { contactSchema, type ContactForm } from '@/utils/validations';
 
-const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID  as string;
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID as string;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string;
-const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  as string;
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string;
 
 export function Contact() {
   const { t } = useTranslation();
-  const [sent, setSent]           = useState(false);
+  const [sent, setSent] = useState(false);
   const [sendError, setSendError] = useState('');
 
   const {
@@ -34,10 +34,10 @@ export function Contact() {
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
         {
-          name:    data.name,
-          email:   data.email,
+          name: data.name,
+          email: data.email,
           message: data.message,
-          title:   `Mensaje de ${data.name}`,
+          title: `Mensaje de ${data.name}`,
         },
         EMAILJS_PUBLIC_KEY,
       );
@@ -58,12 +58,17 @@ export function Contact() {
         >
           <h2 className="o-section__title">{t('contact.title')}</h2>
 
-          <form className="c-form" onSubmit={(event) => void handleSubmit(onSubmit)(event)} noValidate>
-
+          <form
+            className="c-form"
+            onSubmit={(event) => void handleSubmit(onSubmit)(event)}
+            noValidate
+          >
             {sent && (
               <div className="c-form__success">
                 <span>✓</span>
-                <span>{t('contact.successTitle')} — {t('contact.successBody')}</span>
+                <span>
+                  {t('contact.successTitle')} — {t('contact.successBody')}
+                </span>
               </div>
             )}
 
@@ -83,7 +88,9 @@ export function Contact() {
                 placeholder={t('contact.namePlaceholder')}
                 {...register('name')}
               />
-              {errors.name && <span className="c-form__error">{errors.name.message}</span>}
+              {errors.name && (
+                <span className="c-form__error">{errors.name.message}</span>
+              )}
             </div>
 
             <div className="c-form__group">
@@ -97,7 +104,9 @@ export function Contact() {
                 placeholder={t('contact.emailPlaceholder')}
                 {...register('email')}
               />
-              {errors.email && <span className="c-form__error">{errors.email.message}</span>}
+              {errors.email && (
+                <span className="c-form__error">{errors.email.message}</span>
+              )}
             </div>
 
             <div className="c-form__group">
@@ -111,7 +120,9 @@ export function Contact() {
                 rows={6}
                 {...register('message')}
               />
-              {errors.message && <span className="c-form__error">{errors.message.message}</span>}
+              {errors.message && (
+                <span className="c-form__error">{errors.message.message}</span>
+              )}
             </div>
 
             <Button type="submit" full disabled={isSubmitting || sent}>

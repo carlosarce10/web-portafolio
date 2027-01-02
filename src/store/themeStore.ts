@@ -10,7 +10,9 @@ const initialTheme: Theme = (() => {
   try {
     const saved = localStorage.getItem('theme') as Theme | null;
     if (saved) return saved;
-    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light';
   } catch {
     return 'light';
   }
@@ -18,5 +20,5 @@ const initialTheme: Theme = (() => {
 
 export const useThemeStore = create<State>((set) => ({
   theme: initialTheme,
-  toggle: () => set(s => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
+  toggle: () => set((s) => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
 }));

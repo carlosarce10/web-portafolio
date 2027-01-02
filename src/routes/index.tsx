@@ -1,10 +1,10 @@
 import React from 'react';
 import { createBrowserRouter } from 'react-router';
 import { App } from '@/App';
+import { Contact } from '@/pages/Contact';
 import { Home } from '@/pages/Home';
 import { Projects } from '@/pages/Projects';
 import { Skills } from '@/pages/Skills';
-import { Contact } from '@/pages/Contact';
 
 export const router = createBrowserRouter([
   {

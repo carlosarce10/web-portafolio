@@ -1,7 +1,7 @@
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import es from '@/locales/es/common.json';
 import en from '@/locales/en/common.json';
+import es from '@/locales/es/common.json';
 
 /** Arranca i18next con el idioma guardado; sin uno, español. */
 export function initI18n() {

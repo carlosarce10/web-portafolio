@@ -1,8 +1,8 @@
 import React from 'react';
-import { Container } from '@/components/ui/Container';
-import { ProjectCard } from '@/components/ProjectCard';
-import { projects } from '@/utils/projects';
 import { useTranslation } from 'react-i18next';
+import { ProjectCard } from '@/components/ProjectCard';
+import { Container } from '@/components/ui/Container';
+import { projects } from '@/utils/projects';
 
 export function Projects() {
   const { t } = useTranslation();

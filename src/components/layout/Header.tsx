@@ -1,6 +1,6 @@
-import React, { useMemo, useState, useCallback } from 'react';
-import { Link, useNavigate } from 'react-router';
+import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link, useNavigate } from 'react-router';
 import { useThemeStore } from '@/store/themeStore';
 
 export function Header() {
@@ -17,7 +17,7 @@ export function Header() {
       { to: '/skills', label: t('nav.skills') },
       { to: '/contact', label: t('nav.contact') },
     ],
-    [t]
+    [t],
   );
 
   const go = useCallback(
@@ -25,7 +25,7 @@ export function Header() {
       void navigate(to);
       setOpen(false);
     },
-    [navigate]
+    [navigate],
   );
 
   const toggleLang = () => {
@@ -48,8 +48,14 @@ export function Header() {
           ))}
         </div>
 
-        <div className={`c-nav__controls${open ? ' c-nav__controls--open' : ''}`}>
-          <button className="c-btn c-btn--ghost c-nav__util" onClick={toggleLang} aria-label="Language">
+        <div
+          className={`c-nav__controls${open ? ' c-nav__controls--open' : ''}`}
+        >
+          <button
+            className="c-btn c-btn--ghost c-nav__util"
+            onClick={toggleLang}
+            aria-label="Language"
+          >
             {i18n.language.startsWith('es') ? 'EN' : 'ES'}
           </button>
 
@@ -62,7 +68,11 @@ export function Header() {
             {theme === 'light' ? '🌙' : '☀️'}
           </button>
 
-          <button className="c-btn c-btn--ghost c-nav__toggle" onClick={() => setOpen((v) => !v)} aria-label="Menú">
+          <button
+            className="c-btn c-btn--ghost c-nav__toggle"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Menú"
+          >
             {open ? '✕' : '☰'}
           </button>
         </div>
