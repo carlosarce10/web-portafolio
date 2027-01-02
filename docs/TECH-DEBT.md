@@ -12,14 +12,14 @@ comando, nunca se estiman.
 | Errores del linter                                | 0   | `npm run lint`                                                |
 | Errores de Stylelint                              | 0   | `npm run lint:styles`                                         |
 | Archivos sin formato                              | 0   | `npm run format:check`                                        |
-| Código muerto: archivos, exports y dependencias   | 7   | `npm run lint:dead`                                           |
+| Código muerto: archivos, exports y dependencias   | 6   | `npm run lint:dead`                                           |
 | Excepciones `*-disable` del linter y de Stylelint | 1   | `grep -rE "(eslint\|oxlint\|stylelint)-disable" src \| wc -l` |
 
 ## Puntos abiertos
 
 - Código muerto: `SkillBar.tsx`, `useIntersectionObserver.ts`, `useTheme.ts`,
-  `vite.config.d.ts`, la dependencia `date-fns`, el export por defecto de
-  `i18n/index.ts` y el tipo `Project` de `ProjectCard.tsx`. Se borran cuando
+  `vite.config.d.ts`, la dependencia `date-fns`
+  y el tipo `Project` de `ProjectCard.tsx`. Se borran cuando
   Carlos confirme que no los quiere.
 - `dist/` está versionado porque Netlify se publica subiéndolo a mano. Cada
   cambio de código lo cambia; se va si el sitio se conecta al repo.
