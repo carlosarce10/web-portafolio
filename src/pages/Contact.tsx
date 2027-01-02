@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import emailjs from '@emailjs/browser';
-import Container from '../components/ui/Container';
-import Button from '../components/ui/Button';
+import { send } from '@emailjs/browser';
+import { Container } from '@/components/ui/Container';
+import { Button } from '@/components/ui/Button';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { contactSchema, type ContactForm } from '../utils/validations';
+import { contactSchema, type ContactForm } from '@/utils/validations';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 
@@ -12,7 +12,7 @@ const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID  as string;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string;
 const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  as string;
 
-export default function Contact() {
+export function Contact() {
   const { t } = useTranslation();
   const [sent, setSent]           = useState(false);
   const [sendError, setSendError] = useState('');
@@ -30,7 +30,7 @@ export default function Contact() {
   const onSubmit = async (data: ContactForm) => {
     setSendError('');
     try {
-      await emailjs.send(
+      await send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
         {
@@ -58,7 +58,7 @@ export default function Contact() {
         >
           <h2 className="section__title">{t('contact.title')}</h2>
 
-          <form className="c-form" onSubmit={handleSubmit(onSubmit)} noValidate>
+          <form className="c-form" onSubmit={(event) => void handleSubmit(onSubmit)(event)} noValidate>
 
             {sent && (
               <div className="c-form__success">
@@ -68,7 +68,7 @@ export default function Contact() {
             )}
 
             {sendError && (
-              <span className="c-form__error" style={{ marginBottom: '1rem', display: 'block' }}>
+              <span className="c-form__error c-form__error--summary">
                 {sendError}
               </span>
             )}

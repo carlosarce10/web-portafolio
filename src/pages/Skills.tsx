@@ -1,8 +1,8 @@
-import Container from '../components/ui/Container';
+import { Container } from '@/components/ui/Container';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 
-export default function Skills() {
+export function Skills() {
   const { t } = useTranslation();
   const categories = t('skills.categories', { returnObjects: true }) as {
     title: string;

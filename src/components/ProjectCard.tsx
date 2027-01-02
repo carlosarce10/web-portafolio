@@ -1,6 +1,6 @@
-﻿import React from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import Button from './ui/Button';
+import { Button } from './ui/Button';
 import { useTranslation } from 'react-i18next';
 
 export type Project = {
@@ -14,7 +14,7 @@ export type Project = {
 
 type Props = { project: Project; delay?: number };
 
-export default function ProjectCard({ project, delay = 0 }: Props) {
+export function ProjectCard({ project, delay = 0 }: Props) {
   const { t } = useTranslation();
   const cardRef = React.useRef<HTMLDivElement | null>(null);
   const [tilt, setTilt] = React.useState({ rx: 0, ry: 0 });
@@ -49,28 +49,14 @@ export default function ProjectCard({ project, delay = 0 }: Props) {
       whileTap={{ scale: 0.98 }}
       transition={{ delay, duration: 0.5 }}
     >
-      <div style={{ position: 'relative' }}>
+      <div className="card__media">
         <img
           src={project.img}
           alt={t(`projects.${project.i18nKey}.title`)}
-          style={{ width: '100%', height: 200, objectFit: 'cover', transform: 'translateZ(20px)' }}
+          className="card__image"
         />
         <div
-          className="card__overlay"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'rgba(255,255,255,.08)',
-            backdropFilter: 'blur(10px)',
-            borderTop: '1px solid rgba(255,255,255,.25)',
-            opacity: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '1rem',
-            transition: 'opacity .25s',
-          }}
-        >
+          className="card__overlay">
           {project.link && (
             <Button onClick={() => window.open(project.link, '_blank')} variant="primary" size="sm">
               Demo
@@ -84,33 +70,22 @@ export default function ProjectCard({ project, delay = 0 }: Props) {
         </div>
       </div>
 
-      <div style={{ padding: '1rem 1.2rem' }}>
-        <h3 style={{ margin: '0 0 .4rem' }}>{t(`projects.${project.i18nKey}.title`)}</h3>
-        <p style={{ color: 'var(--text-secondary)', margin: '0 0 .8rem' }}>
+      <div className="card__body">
+        <h3 className="card__title">{t(`projects.${project.i18nKey}.title`)}</h3>
+        <p className="card__desc">
           {t(`projects.${project.i18nKey}.desc`)}
         </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem' }}>
+        <div className="card__tags">
           {project.tags.map((tag) => (
             <span
               key={tag}
-              style={{
-                background: 'var(--primary)',
-                color: '#fff',
-                borderRadius: 20,
-                padding: '.2rem .6rem',
-                fontSize: 12,
-                transform: 'translateZ(30px)',
-              }}
+              className="card__tag"
             >
               {tag}
             </span>
           ))}
         </div>
       </div>
-
-      <style>{`
-        .card:hover .card__overlay { opacity: 1; }
-      `}</style>
     </motion.article>
   );
 }

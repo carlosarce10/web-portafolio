@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 
-export default function Education() {
+export function Education() {
   const { t } = useTranslation();
 
   return (
-    <div style={{ marginTop: '3rem' }}>
+    <div className="c-content-panel__section">
       <h3 className="c-section-heading">{t('education.title')}</h3>
       <motion.div
         className="c-education-card"
@@ -21,8 +21,8 @@ export default function Education() {
         <span className="c-education-card__badge">{t('education.date')}</span>
       </motion.div>
 
-      <h3 className="c-section-heading" style={{ margin: '2rem 0 1rem' }}>{t('education.languagesTitle')}</h3>
-      <p style={{ color: 'var(--text-secondary)', margin: 0 }}>{t('education.languages')}</p>
+      <h3 className="c-section-heading c-section-heading--compact">{t('education.languagesTitle')}</h3>
+      <p className="c-content-panel__note">{t('education.languages')}</p>
     </div>
   );
 }

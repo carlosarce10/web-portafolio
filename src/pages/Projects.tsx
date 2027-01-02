@@ -1,10 +1,10 @@
-﻿import React from 'react';
-import Container from '../components/ui/Container';
-import ProjectCard from '../components/ProjectCard';
-import { projects } from '../utils/projects';
+import React from 'react';
+import { Container } from '@/components/ui/Container';
+import { ProjectCard } from '@/components/ProjectCard';
+import { projects } from '@/utils/projects';
 import { useTranslation } from 'react-i18next';
 
-export default function Projects() {
+export function Projects() {
   const { t } = useTranslation();
   return (
     <section className="section">

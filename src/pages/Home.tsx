@@ -1,14 +1,14 @@
 import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
-import { useNavigate } from 'react-router-dom';
-import Container from '../components/ui/Container';
-import Button from '../components/ui/Button';
+import { useNavigate } from 'react-router';
+import { Container } from '@/components/ui/Container';
+import { Button } from '@/components/ui/Button';
 import { useTranslation } from 'react-i18next';
-import avatar from '../assets/img/yo.png';
-import cvEs from '../assets/Curriculum.pdf';
-import cvEn from '../assets/Curriculum_EN.pdf';
-import Experience from '../components/Experience';
-import Education from '../components/Education';
+import avatar from '@/assets/img/yo.png';
+import cvEs from '@/assets/Curriculum.pdf';
+import cvEn from '@/assets/Curriculum_EN.pdf';
+import { Experience } from '@/components/Experience';
+import { Education } from '@/components/Education';
 
 type HighlightGroup = { title: string; items: string[] };
 
@@ -35,7 +35,7 @@ function HighlightsList() {
   );
 }
 
-export default function Home() {
+export function Home() {
   const { t, i18n } = useTranslation();
   const navigate    = useNavigate();
   const isEs        = i18n.language.startsWith('es');
@@ -100,7 +100,7 @@ export default function Home() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
           >
-            <Button onClick={() => navigate('/projects')}>{t('home.ctaProjects')}</Button>
+            <Button onClick={() => void navigate('/projects')}>{t('home.ctaProjects')}</Button>
             <Button variant="secondary" onClick={handleDownloadCV}>
               {t('home.download')}
             </Button>
@@ -143,7 +143,7 @@ export default function Home() {
           <div className="c-pitch">
             <h3 className="c-pitch__title">{t('home.pitchTitle')}</h3>
             <p className="c-pitch__body">{t('home.pitchBody')}</p>
-            <Button onClick={() => navigate('/contact')}>{t('home.pitchCta')}</Button>
+            <Button onClick={() => void navigate('/contact')}>{t('home.pitchCta')}</Button>
           </div>
         </motion.div>
       </Container>

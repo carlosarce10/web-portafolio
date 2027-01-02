@@ -1,10 +1,10 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
-import Header from './components/layout/Header';
-import Footer from './components/layout/Footer';
+import { Outlet } from 'react-router';
+import { Header } from './components/layout/Header';
+import { Footer } from './components/layout/Footer';
 import { useThemeStore } from './store/themeStore';
 
-export default function App() {
+export function App() {
   const theme = useThemeStore((s) => s.theme);
 
   React.useEffect(() => {
@@ -12,7 +12,9 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
     try {
       localStorage.setItem('theme', theme);
-    } catch {}
+    } catch {
+      // Sin localStorage (modo privado) el tema dura lo que la visita.
+    }
   }, [theme]);
 
   return (

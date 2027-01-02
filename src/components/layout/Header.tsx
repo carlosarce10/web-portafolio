@@ -1,9 +1,9 @@
-﻿import React, { useMemo, useState, useCallback } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useMemo, useState, useCallback } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { useThemeStore } from '../../store/themeStore';
+import { useThemeStore } from '@/store/themeStore';
 
-export default function Header() {
+export function Header() {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
@@ -22,7 +22,7 @@ export default function Header() {
 
   const go = useCallback(
     (to: string) => {
-      navigate(to);
+      void navigate(to);
       setOpen(false);
     },
     [navigate]
@@ -30,7 +30,7 @@ export default function Header() {
 
   const toggleLang = () => {
     const next = i18n.language.startsWith('es') ? 'en' : 'es';
-    i18n.changeLanguage(next);
+    void i18n.changeLanguage(next);
   };
 
   return (
@@ -40,7 +40,7 @@ export default function Header() {
           <Link to="/">my-portafolio</Link>
         </div>
 
-        <div className="nav__menu" style={{ display: open ? 'flex' : undefined }}>
+        <div className={`nav__menu${open ? ' nav__menu--open' : ''}`}>
           {nav.map((i) => (
             <button key={i.to} className="nav__link" onClick={() => go(i.to)}>
               {i.label}

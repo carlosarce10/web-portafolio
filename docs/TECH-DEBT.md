@@ -8,12 +8,12 @@ comando, nunca se estiman.
 
 | Contador                                          | Hoy | Cómo se mide                                                  |
 | ------------------------------------------------- | --- | ------------------------------------------------------------- |
-| Errores de tipos                                  | 2   | `npm run typecheck`                                           |
-| Errores del linter                                | 78  | `npm run lint`                                                |
+| Errores de tipos                                  | 0   | `npm run typecheck`                                           |
+| Errores del linter                                | 0   | `npm run lint`                                                |
 | Errores de Stylelint                              | 310 | `npm run lint:styles`                                         |
 | Archivos sin formato                              | 26  | `npm run format:check`                                        |
 | Código muerto: archivos, exports y dependencias   | 7   | `npm run lint:dead`                                           |
-| Excepciones `*-disable` del linter y de Stylelint | 0   | `grep -rE "(eslint\|oxlint\|stylelint)-disable" src \| wc -l` |
+| Excepciones `*-disable` del linter y de Stylelint | 1   | `grep -rE "(eslint\|oxlint\|stylelint)-disable" src \| wc -l` |
 
 ## Puntos abiertos
 

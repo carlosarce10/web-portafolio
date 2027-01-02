@@ -1,5 +1,5 @@
-﻿import { ButtonHTMLAttributes } from 'react';
-import clsx from 'clsx';
+import type { ButtonHTMLAttributes } from 'react';
+import { clsx } from 'clsx';
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'primary' | 'secondary' | 'ghost';
@@ -7,7 +7,7 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   full?: boolean;
 };
 
-export default function Button({ variant = 'primary', size = 'md', full, className, ...props }: Props) {
+export function Button({ variant = 'primary', size = 'md', full, className, ...props }: Props) {
   return (
   <button
     {...props}

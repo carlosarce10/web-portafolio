@@ -81,13 +81,13 @@ function Timeline({ title, jobs }: TimelineProps) {
   );
 }
 
-export default function Experience() {
+export function Experience() {
   const { t } = useTranslation();
 
   return (
     <>
       <Timeline title={t('experience.title')} jobs={workJobs} />
-      <div style={{ marginTop: '3rem' }}>
+      <div className="c-content-panel__section">
         <Timeline title={t('experience.venturesTitle')} jobs={ventureJobs} />
       </div>
     </>

@@ -178,6 +178,7 @@ body {
 
   @media (max-width: 768px) {
     .nav__menu          { display: none; }
+    .nav__menu--open    { display: flex; }
     .nav__toggle        { display: inline-flex; }
     .nav__brand--hidden { display: none; }
 
@@ -235,6 +236,73 @@ body {
   will-change: transform, box-shadow;
   transform-style: preserve-3d;
   transition: transform .25s ease, box-shadow .25s ease;
+
+  &__media { position: relative; }
+
+  &__image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transform: translateZ(20px);
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, .08);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, .25);
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    transition: opacity .25s;
+  }
+
+  &:hover .card__overlay { opacity: 1; }
+
+  &__body { padding: 1rem 1.2rem; }
+
+  &__title { margin: 0 0 .4rem; }
+
+  &__desc {
+    color: var(--text-secondary);
+    margin: 0 0 .8rem;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+
+  &__tag {
+    background: var(--primary);
+    color: #fff;
+    border-radius: 20px;
+    padding: .2rem .6rem;
+    font-size: 12px;
+    transform: translateZ(30px);
+  }
+}
+
+/* ─── c-footer ──────────────────────────────────────────────────────── */
+.c-footer {
+  padding: 2rem 0;
+  margin-top: 4rem;
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  &__links {
+    display: flex;
+    gap: 1rem;
+  }
 }
 
 /* ─── c-hero ────────────────────────────────────────────────────────── */
@@ -313,6 +381,13 @@ body {
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, .06);
   border-radius: var(--radius);
+
+  &__section { margin-top: 3rem; }
+
+  &__note {
+    color: var(--text-secondary);
+    margin: 0;
+  }
 }
 
 /* ─── c-section-heading ─────────────────────────────────────────────── */
@@ -321,6 +396,8 @@ body {
   font-weight: 700;
   margin: 0 0 2rem;
   color: var(--primary);
+
+  &--compact { margin: 2rem 0 1rem; }
 }
 
 /* ─── c-timeline ────────────────────────────────────────────────────── */
@@ -609,6 +686,9 @@ body {
 .skill-card__meta   { display: grid; gap: .35rem; }
 .skill-card__name   { font-weight: 800; }
 
+.skill-name  { font-weight: 700; }
+.skill-level { color: var(--text-secondary); }
+
 .skill-card__bar {
   height: 10px;
   border-radius: 999px;
@@ -674,6 +754,8 @@ body {
     margin-top: .35rem;
     display: block;
   }
+
+  &__error--summary { margin-bottom: 1rem; }
 
   /* Estado de éxito */
   &__success {
