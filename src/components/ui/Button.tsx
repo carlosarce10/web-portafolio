@@ -12,10 +12,10 @@ export function Button({ variant = 'primary', size = 'md', full, className, ...p
   <button
     {...props}
     className={clsx(
-      'btn',
-      `btn--${variant}`,
-      size === 'sm' && 'btn--sm',
-      full && 'btn--full',
+      'c-btn',
+      `c-btn--${variant}`,
+      size === 'sm' && 'c-btn--sm',
+      full && 'c-btn--full',
       className
     )}
   />

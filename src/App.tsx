@@ -18,16 +18,16 @@ export function App() {
   }, [theme]);
 
   return (
-    <div className="app">
+    <div className="l-app">
       {/* Fondo global de blobs */}
-      <div className="bg-blobs">
-        <span className="bg-blobs__item bg-blobs__item--a" />
-        <span className="bg-blobs__item bg-blobs__item--b" />
-        <span className="bg-blobs__item bg-blobs__item--c" />
+      <div className="c-blobs">
+        <span className="c-blobs__item c-blobs__item--a" />
+        <span className="c-blobs__item c-blobs__item--b" />
+        <span className="c-blobs__item c-blobs__item--c" />
       </div>
 
       <Header />
-      <main className="main">
+      <main className="l-main">
         <Outlet />
       </main>
       <Footer />

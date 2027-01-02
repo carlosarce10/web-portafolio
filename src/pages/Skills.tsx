@@ -10,9 +10,9 @@ export function Skills() {
   }[];
 
   return (
-    <section className="section section--alt">
+    <section className="o-section o-section--alt">
       <Container>
-        <h2 className="section__title">{t('skills.title')}</h2>
+        <h2 className="o-section__title">{t('skills.title')}</h2>
 
         <div className="c-skills">
           {categories.map((category, idx) => (

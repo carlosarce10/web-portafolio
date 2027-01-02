@@ -50,23 +50,23 @@ export function Home() {
   };
 
   return (
-    <section className="section">
+    <section className="o-section">
       {/* ── Hero ────────────────────────────────────── */}
-      <div className="hero">
+      <div className="c-hero">
         <div>
           <motion.h1
-            className="hero__title"
+            className="c-hero__title"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
             {t('home.title')}{' '}
-            <span className="hero__title--em">Carlos Arce</span>
+            <span className="c-hero__title--em">Carlos Arce</span>
           </motion.h1>
 
           <motion.h2
-            className="hero__role"
+            className="c-hero__role"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -76,7 +76,7 @@ export function Home() {
           </motion.h2>
 
           <motion.div
-            className="hero__subtitle"
+            className="c-hero__subtitle"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -94,7 +94,7 @@ export function Home() {
           </motion.div>
 
           <motion.div
-            className="hero__actions"
+            className="c-hero__actions"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -114,7 +114,7 @@ export function Home() {
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="hero__avatar">
+          <div className="c-hero__avatar">
             <img
               src={avatar}
               alt="Carlos Arce — Frontend Engineer"

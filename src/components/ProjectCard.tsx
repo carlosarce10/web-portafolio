@@ -38,7 +38,7 @@ export function ProjectCard({ project, delay = 0 }: Props) {
   return (
     <motion.article
       ref={cardRef}
-      className="card"
+      className="c-card"
       style={{ transform: `translateZ(0) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)` }}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
@@ -49,14 +49,14 @@ export function ProjectCard({ project, delay = 0 }: Props) {
       whileTap={{ scale: 0.98 }}
       transition={{ delay, duration: 0.5 }}
     >
-      <div className="card__media">
+      <div className="c-card__media">
         <img
           src={project.img}
           alt={t(`projects.${project.i18nKey}.title`)}
-          className="card__image"
+          className="c-card__image"
         />
         <div
-          className="card__overlay">
+          className="c-card__overlay">
           {project.link && (
             <Button onClick={() => window.open(project.link, '_blank')} variant="primary" size="sm">
               Demo
@@ -70,16 +70,16 @@ export function ProjectCard({ project, delay = 0 }: Props) {
         </div>
       </div>
 
-      <div className="card__body">
-        <h3 className="card__title">{t(`projects.${project.i18nKey}.title`)}</h3>
-        <p className="card__desc">
+      <div className="c-card__body">
+        <h3 className="c-card__title">{t(`projects.${project.i18nKey}.title`)}</h3>
+        <p className="c-card__desc">
           {t(`projects.${project.i18nKey}.desc`)}
         </p>
-        <div className="card__tags">
+        <div className="c-card__tags">
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="card__tag"
+              className="c-card__tag"
             >
               {tag}
             </span>

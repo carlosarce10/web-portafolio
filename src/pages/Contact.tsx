@@ -49,14 +49,14 @@ export function Contact() {
   };
 
   return (
-    <section className="section section--alt">
+    <section className="o-section o-section--alt">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
         >
-          <h2 className="section__title">{t('contact.title')}</h2>
+          <h2 className="o-section__title">{t('contact.title')}</h2>
 
           <form className="c-form" onSubmit={(event) => void handleSubmit(onSubmit)(event)} noValidate>
 
