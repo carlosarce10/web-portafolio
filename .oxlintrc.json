@@ -35,7 +35,6 @@
   },
   "ignorePatterns": [
     "dist",
-    "vite.config.d.ts",
     "coverage",
     "playwright-report",
     "test-results",

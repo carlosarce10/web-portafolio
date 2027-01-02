@@ -1,16 +1,8 @@
 import { motion } from 'framer-motion';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import type { Project } from '@/utils/projects';
 import { Button } from './ui/Button';
-
-export type Project = {
-  id: number;
-  i18nKey: string;
-  img: string;
-  tags: string[];
-  link?: string;
-  github?: string;
-};
 
 type Props = { project: Project; delay?: number };
 

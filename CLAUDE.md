@@ -56,7 +56,7 @@ src/
 │   ├── layout/        # Header y Footer
 │   └── ui/            # piezas visuales sin lógica (nada del proyecto)
 ├── api/               # cliente de TanStack Query (lib)
-├── store/, hooks/     # tema (zustand) y hooks propios
+├── store/             # tema claro u oscuro (zustand)
 ├── i18n/, locales/    # i18next y los textos: es/common.json y en/common.json
 ├── utils/             # lista de proyectos y esquema del formulario
 ├── styles/            # Sass; lo importa sólo el arranque
