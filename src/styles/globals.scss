@@ -178,8 +178,12 @@ body {
     }
 
     &__menu {
-      display: flex;
+      display: none;
       gap: 1.25rem;
+
+      &--open {
+        display: flex;
+      }
     }
 
     &__link {
@@ -214,28 +218,26 @@ body {
       display: flex;
       gap: 0.6rem;
     }
-    &__toggle {
-      display: none;
-    }
   }
 
-  @include until(md) {
+  /* Con el menú abierto en el teléfono sólo queda ✕ */
+  .c-nav__brand--hidden,
+  .c-nav__controls--open .c-nav__util {
+    display: none;
+  }
+
+  @include from(md) {
     .c-nav__menu {
-      display: none;
-    }
-    .c-nav__menu--open {
       display: flex;
     }
     .c-nav__toggle {
-      display: inline-flex;
+      display: none;
     }
     .c-nav__brand--hidden {
-      display: none;
+      display: block;
     }
-
-    /* Cuando el menú está abierto: ocultar lang y tema, solo mostrar ✕ */
     .c-nav__controls--open .c-nav__util {
-      display: none;
+      display: inline-flex;
     }
   }
 }
@@ -389,9 +391,10 @@ body {
 .c-hero {
   min-height: calc(100vh - 80px);
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1fr;
   gap: 2rem;
   align-items: center;
+  text-align: center;
   @include container;
 
   &__title {
@@ -425,13 +428,14 @@ body {
 
   &__actions {
     display: flex;
+    justify-content: center;
     gap: 1rem;
     flex-wrap: wrap;
   }
 
   &__avatar {
-    width: 320px;
-    height: 320px;
+    width: 240px;
+    height: 240px;
     border-radius: var(--radius-xl);
     overflow: hidden;
     border: 1px solid color-mix(in oklab, var(--primary) 30%, var(--white) 12%);
@@ -446,16 +450,16 @@ body {
     }
   }
 
-  @include until(lg) {
-    grid-template-columns: 1fr;
-    text-align: center;
+  @include from(lg) {
+    grid-template-columns: 1.1fr 0.9fr;
+    text-align: start;
 
     &__avatar {
-      width: 240px;
-      height: 240px;
+      width: 320px;
+      height: 320px;
     }
     &__actions {
-      justify-content: center;
+      justify-content: flex-start;
     }
   }
 }

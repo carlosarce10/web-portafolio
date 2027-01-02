@@ -24,3 +24,11 @@ ID. Formato en `.claude/rules/docs.md`.
   instalación. Las claves de EmailJS son públicas por diseño (van en el JS del
   sitio), así que no hay un secreto que retirar del historial.
 - **Descartado:** reescribir el historial, que obliga a volver a clonar.
+
+## D-3 · Estilos de teléfono primero
+
+- **Fecha:** 2027-01-01
+- **Decisión:** los estilos base son los del teléfono y cada punto de quiebre
+  suma con `from()`. Stylelint rechaza `max-width`.
+- **Por qué:** Carlos dice que el sitio se ve sobre todo en el teléfono.
+- **Descartado:** seguir con escritorio primero, como estaba construido.

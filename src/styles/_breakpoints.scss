@@ -1,7 +1,7 @@
 // Puntos de quiebre, en em para que sigan el tamaño de letra del navegador.
 $breakpoints: (
-  // 768px: el menú pasa a botón.
+  // 768px: el botón del menú pasa a menú completo.
   'md': 48em,
-  // 900px: la portada pasa a una columna.
+  // 900px: la portada pasa a dos columnas.
   'lg': 56.25em,
 );

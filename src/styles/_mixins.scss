@@ -1,9 +1,9 @@
 @use 'sass:map';
 @use './breakpoints' as *;
 
-// Escritorio primero: lo que cambia hasta ese ancho.
-@mixin until($name) {
-  @media (max-width: map.get($breakpoints, $name)) {
+// Teléfono primero: lo que se suma desde ese ancho.
+@mixin from($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
     @content;
   }
 }

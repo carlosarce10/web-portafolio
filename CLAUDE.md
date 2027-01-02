@@ -2,8 +2,8 @@
 
 Portafolio y CV en línea de Carlos Arce, en español y en inglés, para
 reclutadores y equipos técnicos. Se publica en Netlify subiendo `dist/` a mano.
-Quién lo usa y en qué condiciones irá en `PRODUCT.md`; cómo se ve, en
-`DESIGN.md` (ninguno existe todavía).
+Quién lo usa y en qué condiciones está en `PRODUCT.md`; cómo se ve irá en
+`DESIGN.md`, que aún no existe.
 
 ## Stack
 
@@ -32,7 +32,7 @@ un commit aparte.
 
 ### Antes de dar por terminado un cambio
 
-1. `npm run verify` en verde. No hay CI: esta es la única comprobación.
+1. `npm run verify` en verde. Es lo mismo que el CI.
 2. Ningún contador de `docs/TECH-DEBT.md` sube. Un techo nunca se sube
    para que algo pase.
 3. La pantalla, mirada en un navegador en los dos temas y al ancho más angosto
