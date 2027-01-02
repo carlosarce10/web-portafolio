@@ -1,11 +1,15 @@
+import { useTranslation } from 'react-i18next';
+
 const currentYear = new Date().getFullYear();
 
 export function Footer() {
+  const { t } = useTranslation();
+
   return (
     <footer className="c-footer">
       <div className="o-container c-footer__inner">
         <small>
-          © {currentYear} Carlos Arce. Todos los derechos reservados.
+          © {currentYear} Carlos Arce. {t('footer.rights')}
         </small>
         <div className="c-footer__links">
           <a

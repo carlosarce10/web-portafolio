@@ -336,6 +336,14 @@
     "sending": "Sending…",
     "successTitle": "Message sent!",
     "successBody": "Thanks for reaching out. I'll get back to you as soon as possible.",
-    "errorBody": "Something went wrong. Please try again."
+    "errorBody": "Something went wrong. Please try again.",
+    "errors": {
+      "name": "Name must be at least 2 characters",
+      "email": "Invalid email",
+      "message": "Message must be at least 10 characters"
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved."
   }
 }

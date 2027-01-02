@@ -15,7 +15,7 @@ const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string;
 export function Contact() {
   const { t } = useTranslation();
   const [sent, setSent] = useState(false);
-  const [sendError, setSendError] = useState('');
+  const [sendError, setSendError] = useState(false);
 
   const {
     register,
@@ -28,7 +28,7 @@ export function Contact() {
   });
 
   const onSubmit = async (data: ContactForm) => {
-    setSendError('');
+    setSendError(false);
     try {
       await send(
         EMAILJS_SERVICE_ID,
@@ -44,7 +44,7 @@ export function Contact() {
       setSent(true);
       reset();
     } catch {
-      setSendError(t('contact.errorBody'));
+      setSendError(true);
     }
   };
 
@@ -74,7 +74,7 @@ export function Contact() {
 
             {sendError && (
               <span className="c-form__error c-form__error--summary">
-                {sendError}
+                {t('contact.errorBody')}
               </span>
             )}
 
@@ -88,8 +88,8 @@ export function Contact() {
                 placeholder={t('contact.namePlaceholder')}
                 {...register('name')}
               />
-              {errors.name && (
-                <span className="c-form__error">{errors.name.message}</span>
+              {errors.name?.message && (
+                <span className="c-form__error">{t(errors.name.message)}</span>
               )}
             </div>
 
@@ -104,8 +104,8 @@ export function Contact() {
                 placeholder={t('contact.emailPlaceholder')}
                 {...register('email')}
               />
-              {errors.email && (
-                <span className="c-form__error">{errors.email.message}</span>
+              {errors.email?.message && (
+                <span className="c-form__error">{t(errors.email.message)}</span>
               )}
             </div>
 
@@ -120,8 +120,10 @@ export function Contact() {
                 rows={6}
                 {...register('message')}
               />
-              {errors.message && (
-                <span className="c-form__error">{errors.message.message}</span>
+              {errors.message?.message && (
+                <span className="c-form__error">
+                  {t(errors.message.message)}
+                </span>
               )}
             </div>
 
