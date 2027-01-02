@@ -1,10 +1,10 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
-import Header from './components/layout/Header';
-import Footer from './components/layout/Footer';
+import { Outlet } from 'react-router';
+import { Footer } from './components/layout/Footer';
+import { Header } from './components/layout/Header';
 import { useThemeStore } from './store/themeStore';
 
-export default function App() {
+export function App() {
   const theme = useThemeStore((s) => s.theme);
 
   React.useEffect(() => {
@@ -12,20 +12,22 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
     try {
       localStorage.setItem('theme', theme);
-    } catch {}
+    } catch {
+      // Sin localStorage (modo privado) el tema dura lo que la visita.
+    }
   }, [theme]);
 
   return (
-    <div className="app">
+    <div className="l-app">
       {/* Fondo global de blobs */}
-      <div className="bg-blobs">
-        <span className="bg-blobs__item bg-blobs__item--a" />
-        <span className="bg-blobs__item bg-blobs__item--b" />
-        <span className="bg-blobs__item bg-blobs__item--c" />
+      <div className="c-blobs">
+        <span className="c-blobs__item c-blobs__item--a" />
+        <span className="c-blobs__item c-blobs__item--b" />
+        <span className="c-blobs__item c-blobs__item--c" />
       </div>
 
       <Header />
-      <main className="main">
+      <main className="l-main">
         <Outlet />
       </main>
       <Footer />

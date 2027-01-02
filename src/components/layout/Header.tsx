@@ -1,9 +1,9 @@
-﻿import React, { useMemo, useState, useCallback } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useThemeStore } from '../../store/themeStore';
+import { Link, useNavigate } from 'react-router';
+import { useThemeStore } from '@/store/themeStore';
 
-export default function Header() {
+export function Header() {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
@@ -17,44 +17,50 @@ export default function Header() {
       { to: '/skills', label: t('nav.skills') },
       { to: '/contact', label: t('nav.contact') },
     ],
-    [t]
+    [t],
   );
 
   const go = useCallback(
     (to: string) => {
-      navigate(to);
+      void navigate(to);
       setOpen(false);
     },
-    [navigate]
+    [navigate],
   );
 
   const toggleLang = () => {
     const next = i18n.language.startsWith('es') ? 'en' : 'es';
-    i18n.changeLanguage(next);
+    void i18n.changeLanguage(next);
   };
 
   return (
-    <header className="header">
-      <nav className="nav">
-        <div className={`nav__brand${open ? ' nav__brand--hidden' : ''}`}>
+    <header className="l-header">
+      <nav className="c-nav">
+        <div className={`c-nav__brand${open ? ' c-nav__brand--hidden' : ''}`}>
           <Link to="/">my-portafolio</Link>
         </div>
 
-        <div className="nav__menu" style={{ display: open ? 'flex' : undefined }}>
+        <div className={`c-nav__menu${open ? ' c-nav__menu--open' : ''}`}>
           {nav.map((i) => (
-            <button key={i.to} className="nav__link" onClick={() => go(i.to)}>
+            <button key={i.to} className="c-nav__link" onClick={() => go(i.to)}>
               {i.label}
             </button>
           ))}
         </div>
 
-        <div className={`nav__controls${open ? ' nav__controls--open' : ''}`}>
-          <button className="btn btn--ghost nav__util" onClick={toggleLang} aria-label="Language">
+        <div
+          className={`c-nav__controls${open ? ' c-nav__controls--open' : ''}`}
+        >
+          <button
+            className="c-btn c-btn--ghost c-nav__util"
+            onClick={toggleLang}
+            aria-label="Language"
+          >
             {i18n.language.startsWith('es') ? 'EN' : 'ES'}
           </button>
 
           <button
-            className="btn btn--ghost nav__util"
+            className="c-btn c-btn--ghost c-nav__util"
             onClick={toggle}
             aria-label="Toggle theme"
             title={theme === 'light' ? 'Dark mode' : 'Light mode'}
@@ -62,7 +68,11 @@ export default function Header() {
             {theme === 'light' ? '🌙' : '☀️'}
           </button>
 
-          <button className="btn btn--ghost nav__toggle" onClick={() => setOpen((v) => !v)} aria-label="Menú">
+          <button
+            className="c-btn c-btn--ghost c-nav__toggle"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Menú"
+          >
             {open ? '✕' : '☰'}
           </button>
         </div>

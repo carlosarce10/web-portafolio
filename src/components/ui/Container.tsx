@@ -1,5 +1,5 @@
-﻿import { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 
-export default function Container({ children }: PropsWithChildren) {
-  return <div className="container">{children}</div>;
+export function Container({ children }: PropsWithChildren) {
+  return <div className="o-container">{children}</div>;
 }

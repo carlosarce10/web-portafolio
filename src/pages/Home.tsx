@@ -1,20 +1,22 @@
 import { motion } from 'framer-motion';
-import { TypeAnimation } from 'react-type-animation';
-import { useNavigate } from 'react-router-dom';
-import Container from '../components/ui/Container';
-import Button from '../components/ui/Button';
 import { useTranslation } from 'react-i18next';
-import avatar from '../assets/img/yo.png';
-import cvEs from '../assets/Curriculum.pdf';
-import cvEn from '../assets/Curriculum_EN.pdf';
-import Experience from '../components/Experience';
-import Education from '../components/Education';
+import { useNavigate } from 'react-router';
+import { TypeAnimation } from 'react-type-animation';
+import cvEn from '@/assets/Curriculum_EN.pdf';
+import cvEs from '@/assets/Curriculum.pdf';
+import avatar from '@/assets/img/yo.png';
+import { Education } from '@/components/Education';
+import { Experience } from '@/components/Experience';
+import { Button } from '@/components/ui/Button';
+import { Container } from '@/components/ui/Container';
 
 type HighlightGroup = { title: string; items: string[] };
 
 function HighlightsList() {
   const { t } = useTranslation();
-  const groups = t('home.highlights', { returnObjects: true }) as HighlightGroup[];
+  const groups = t('home.highlights', {
+    returnObjects: true,
+  }) as HighlightGroup[];
 
   return (
     <>
@@ -24,7 +26,9 @@ function HighlightsList() {
           <ul className="c-highlights__list">
             {group.items.map((item, i) => (
               <li key={item} className="c-highlights__item">
-                <span className="c-highlights__number">{String(i + 1).padStart(2, '0')}</span>
+                <span className="c-highlights__number">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 <p className="c-highlights__text">{item}</p>
               </li>
             ))}
@@ -35,38 +39,38 @@ function HighlightsList() {
   );
 }
 
-export default function Home() {
+export function Home() {
   const { t, i18n } = useTranslation();
-  const navigate    = useNavigate();
-  const isEs        = i18n.language.startsWith('es');
+  const navigate = useNavigate();
+  const isEs = i18n.language.startsWith('es');
 
   const handleDownloadCV = () => {
-    const url      = isEs ? cvEs : cvEn;
+    const url = isEs ? cvEs : cvEn;
     const filename = isEs ? 'Carlos_Arce_CV_ES.pdf' : 'Carlos_Arce_CV_EN.pdf';
-    const link     = document.createElement('a');
-    link.href      = url;
-    link.download  = filename;
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
     link.click();
   };
 
   return (
-    <section className="section">
+    <section className="o-section">
       {/* ── Hero ────────────────────────────────────── */}
-      <div className="hero">
+      <div className="c-hero">
         <div>
           <motion.h1
-            className="hero__title"
+            className="c-hero__title"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
             {t('home.title')}{' '}
-            <span className="hero__title--em">Carlos Arce</span>
+            <span className="c-hero__title--em">Carlos Arce</span>
           </motion.h1>
 
           <motion.h2
-            className="hero__role"
+            className="c-hero__role"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -76,7 +80,7 @@ export default function Home() {
           </motion.h2>
 
           <motion.div
-            className="hero__subtitle"
+            className="c-hero__subtitle"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -94,13 +98,15 @@ export default function Home() {
           </motion.div>
 
           <motion.div
-            className="hero__actions"
+            className="c-hero__actions"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
           >
-            <Button onClick={() => navigate('/projects')}>{t('home.ctaProjects')}</Button>
+            <Button onClick={() => void navigate('/projects')}>
+              {t('home.ctaProjects')}
+            </Button>
             <Button variant="secondary" onClick={handleDownloadCV}>
               {t('home.download')}
             </Button>
@@ -114,7 +120,7 @@ export default function Home() {
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="hero__avatar">
+          <div className="c-hero__avatar">
             <img
               src={avatar}
               alt="Carlos Arce — Frontend Engineer"
@@ -143,7 +149,9 @@ export default function Home() {
           <div className="c-pitch">
             <h3 className="c-pitch__title">{t('home.pitchTitle')}</h3>
             <p className="c-pitch__body">{t('home.pitchBody')}</p>
-            <Button onClick={() => navigate('/contact')}>{t('home.pitchCta')}</Button>
+            <Button onClick={() => void navigate('/contact')}>
+              {t('home.pitchCta')}
+            </Button>
           </div>
         </motion.div>
       </Container>

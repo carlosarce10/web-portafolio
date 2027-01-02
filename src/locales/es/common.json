@@ -42,31 +42,110 @@
     "categories": [
       {
         "title": "Frontend",
-        "items": ["Vue.js 3", "Composition API", "TypeScript", "JavaScript (ES6+)", "React", "TanStack Query", "React Hook Form", "React Aria", "Zod", "HTML5", "CSS3", "SCSS"]
+        "items": [
+          "Vue.js 3",
+          "Composition API",
+          "TypeScript",
+          "JavaScript (ES6+)",
+          "React",
+          "TanStack Query",
+          "React Hook Form",
+          "React Aria",
+          "Zod",
+          "HTML5",
+          "CSS3",
+          "SCSS"
+        ]
       },
       {
         "title": "UI y visualización",
-        "items": ["Vuetify 3/4", "Chart.js", "Quasar", "Bootstrap", "Semantic UI", "jsPDF", "ExcelJS"]
+        "items": [
+          "Vuetify 3/4",
+          "Chart.js",
+          "Quasar",
+          "Bootstrap",
+          "Semantic UI",
+          "jsPDF",
+          "ExcelJS"
+        ]
       },
       {
         "title": "Estado y arquitectura",
-        "items": ["Pinia", "Vuex", "Vue Router", "Axios", "Vite", "Vue CLI/Webpack", "Screaming Architecture", "Clean Architecture", "MVC", "BEMIT (BEM + ITCSS)", "Design tokens"]
+        "items": [
+          "Pinia",
+          "Vuex",
+          "Vue Router",
+          "Axios",
+          "Vite",
+          "Vue CLI/Webpack",
+          "Screaming Architecture",
+          "Clean Architecture",
+          "MVC",
+          "BEMIT (BEM + ITCSS)",
+          "Design tokens"
+        ]
       },
       {
         "title": "Calidad y CI/CD",
-        "items": ["Vitest", "Vue Test Utils", "Playwright", "axe (accesibilidad)", "ESLint", "Stylelint", "Prettier", "vue-tsc", "husky + lint-staged", "GitHub Actions", "Dependabot"]
+        "items": [
+          "Vitest",
+          "Vue Test Utils",
+          "Playwright",
+          "axe (accesibilidad)",
+          "ESLint",
+          "Stylelint",
+          "Prettier",
+          "vue-tsc",
+          "husky + lint-staged",
+          "GitHub Actions",
+          "Dependabot"
+        ]
       },
       {
         "title": "IA y automatización",
-        "items": ["Claude Code", "Skills y plugins", "Diseño de contexto para agentes", "Claude Design", "Prompt engineering", "MCP", "n8n", "OpenClaw", "Make"]
+        "items": [
+          "Claude Code",
+          "Skills y plugins",
+          "Diseño de contexto para agentes",
+          "Claude Design",
+          "Prompt engineering",
+          "MCP",
+          "n8n",
+          "OpenClaw",
+          "Make"
+        ]
       },
       {
         "title": "Backend y datos",
-        "items": ["Node.js", "Express", "MySQL", "PostgreSQL", "MongoDB", "Firebase", "Python", "APIs REST", "OpenAPI"]
+        "items": [
+          "Node.js",
+          "Express",
+          "MySQL",
+          "PostgreSQL",
+          "MongoDB",
+          "Firebase",
+          "Python",
+          "APIs REST",
+          "OpenAPI"
+        ]
       },
       {
         "title": "Herramientas y metodologías",
-        "items": ["Git", "GitHub", "GitLab", "Bitbucket", "Docker", "Conventional Commits", "Gitflow", "Trunk-based development", "Jira", "Figma", "Postman", "Obsidian", "SCRUM"]
+        "items": [
+          "Git",
+          "GitHub",
+          "GitLab",
+          "Bitbucket",
+          "Docker",
+          "Conventional Commits",
+          "Gitflow",
+          "Trunk-based development",
+          "Jira",
+          "Figma",
+          "Postman",
+          "Obsidian",
+          "SCRUM"
+        ]
       }
     ]
   },
@@ -257,6 +336,14 @@
     "sending": "Enviando…",
     "successTitle": "¡Mensaje enviado!",
     "successBody": "Gracias por contactarme. Te responderé lo antes posible.",
-    "errorBody": "Ocurrió un error al enviar el mensaje. Por favor intenta de nuevo."
+    "errorBody": "Ocurrió un error al enviar el mensaje. Por favor intenta de nuevo.",
+    "errors": {
+      "name": "El nombre debe tener al menos 2 caracteres",
+      "email": "Email inválido",
+      "message": "El mensaje debe tener al menos 10 caracteres"
+    }
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados."
   }
 }

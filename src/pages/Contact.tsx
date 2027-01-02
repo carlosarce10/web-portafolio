@@ -1,21 +1,21 @@
-import { useState } from 'react';
-import emailjs from '@emailjs/browser';
-import Container from '../components/ui/Container';
-import Button from '../components/ui/Button';
-import { useForm } from 'react-hook-form';
+import { send } from '@emailjs/browser';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { contactSchema, type ContactForm } from '../utils/validations';
-import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/Button';
+import { Container } from '@/components/ui/Container';
+import { contactSchema, type ContactForm } from '@/utils/validations';
 
-const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID  as string;
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID as string;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string;
-const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  as string;
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string;
 
-export default function Contact() {
+export function Contact() {
   const { t } = useTranslation();
-  const [sent, setSent]           = useState(false);
-  const [sendError, setSendError] = useState('');
+  const [sent, setSent] = useState(false);
+  const [sendError, setSendError] = useState(false);
 
   const {
     register,
@@ -28,48 +28,53 @@ export default function Contact() {
   });
 
   const onSubmit = async (data: ContactForm) => {
-    setSendError('');
+    setSendError(false);
     try {
-      await emailjs.send(
+      await send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
         {
-          name:    data.name,
-          email:   data.email,
+          name: data.name,
+          email: data.email,
           message: data.message,
-          title:   `Mensaje de ${data.name}`,
+          title: `Mensaje de ${data.name}`,
         },
         EMAILJS_PUBLIC_KEY,
       );
       setSent(true);
       reset();
     } catch {
-      setSendError(t('contact.errorBody'));
+      setSendError(true);
     }
   };
 
   return (
-    <section className="section section--alt">
+    <section className="o-section o-section--alt">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
         >
-          <h2 className="section__title">{t('contact.title')}</h2>
+          <h2 className="o-section__title">{t('contact.title')}</h2>
 
-          <form className="c-form" onSubmit={handleSubmit(onSubmit)} noValidate>
-
+          <form
+            className="c-form"
+            onSubmit={(event) => void handleSubmit(onSubmit)(event)}
+            noValidate
+          >
             {sent && (
               <div className="c-form__success">
                 <span>✓</span>
-                <span>{t('contact.successTitle')} — {t('contact.successBody')}</span>
+                <span>
+                  {t('contact.successTitle')} — {t('contact.successBody')}
+                </span>
               </div>
             )}
 
             {sendError && (
-              <span className="c-form__error" style={{ marginBottom: '1rem', display: 'block' }}>
-                {sendError}
+              <span className="c-form__error c-form__error--summary">
+                {t('contact.errorBody')}
               </span>
             )}
 
@@ -83,7 +88,9 @@ export default function Contact() {
                 placeholder={t('contact.namePlaceholder')}
                 {...register('name')}
               />
-              {errors.name && <span className="c-form__error">{errors.name.message}</span>}
+              {errors.name?.message && (
+                <span className="c-form__error">{t(errors.name.message)}</span>
+              )}
             </div>
 
             <div className="c-form__group">
@@ -97,7 +104,9 @@ export default function Contact() {
                 placeholder={t('contact.emailPlaceholder')}
                 {...register('email')}
               />
-              {errors.email && <span className="c-form__error">{errors.email.message}</span>}
+              {errors.email?.message && (
+                <span className="c-form__error">{t(errors.email.message)}</span>
+              )}
             </div>
 
             <div className="c-form__group">
@@ -111,7 +120,11 @@ export default function Contact() {
                 rows={6}
                 {...register('message')}
               />
-              {errors.message && <span className="c-form__error">{errors.message.message}</span>}
+              {errors.message?.message && (
+                <span className="c-form__error">
+                  {t(errors.message.message)}
+                </span>
+              )}
             </div>
 
             <Button type="submit" full disabled={isSubmitting || sent}>

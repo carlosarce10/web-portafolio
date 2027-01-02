@@ -1,3 +1,17 @@
 # Dependencies
-node_modules/.env
 node_modules
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# System
+.DS_Store
+
+# Claude Code (personal)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Generated
+*.tsbuildinfo

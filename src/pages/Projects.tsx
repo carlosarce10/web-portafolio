@@ -1,16 +1,16 @@
-﻿import React from 'react';
-import Container from '../components/ui/Container';
-import ProjectCard from '../components/ProjectCard';
-import { projects } from '../utils/projects';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { ProjectCard } from '@/components/ProjectCard';
+import { Container } from '@/components/ui/Container';
+import { projects } from '@/utils/projects';
 
-export default function Projects() {
+export function Projects() {
   const { t } = useTranslation();
   return (
-    <section className="section">
+    <section className="o-section">
       <Container>
-        <h2 className="section__title">{t('nav.projects')}</h2>
-        <div className="projects__grid">
+        <h2 className="o-section__title">{t('nav.projects')}</h2>
+        <div className="c-project-grid">
           {projects.map((p, i) => (
             <ProjectCard key={p.id} project={p} delay={i * 0.08} />
           ))}

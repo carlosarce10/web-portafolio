@@ -1,8 +1,8 @@
-import Container from '../components/ui/Container';
-import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import { Container } from '@/components/ui/Container';
 
-export default function Skills() {
+export function Skills() {
   const { t } = useTranslation();
   const categories = t('skills.categories', { returnObjects: true }) as {
     title: string;
@@ -10,9 +10,9 @@ export default function Skills() {
   }[];
 
   return (
-    <section className="section section--alt">
+    <section className="o-section o-section--alt">
       <Container>
-        <h2 className="section__title">{t('skills.title')}</h2>
+        <h2 className="o-section__title">{t('skills.title')}</h2>
 
         <div className="c-skills">
           {categories.map((category, idx) => (
@@ -26,8 +26,10 @@ export default function Skills() {
             >
               <h3 className="c-skills__category">{category.title}</h3>
               <div className="c-skills__tags">
-                {category.items.map(skill => (
-                  <span key={skill} className="c-skills__tag">{skill}</span>
+                {category.items.map((skill) => (
+                  <span key={skill} className="c-skills__tag">
+                    {skill}
+                  </span>
                 ))}
               </div>
             </motion.div>
