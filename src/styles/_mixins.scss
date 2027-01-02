@@ -19,7 +19,7 @@
   $alpha: var(--glass-alpha),
   $blur: var(--blur)
 ) {
-  background: rgba($bg, $alpha);
+  background: rgb(#{$bg} / #{$alpha});
   backdrop-filter: blur($blur);
   border: 1px solid color-mix(in oklab, rgb($bg) 30%, var(--glass-edge));
   border-radius: var(--radius);

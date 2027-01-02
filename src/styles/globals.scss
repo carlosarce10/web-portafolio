@@ -454,7 +454,7 @@ body {
 /* Wrapper translúcido que envuelve Experience + Education + Pitch */
 .c-content-panel {
   padding: 2.5rem 2rem;
-  background: rgb(var(--glass-bg), 0.12);
+  background: rgb(var(--glass-bg) / 12%);
   backdrop-filter: blur(10px);
   border: 1px solid rgb(var(--white-rgb) / 6%);
   border-radius: var(--radius);
@@ -531,7 +531,7 @@ body {
   font-weight: 800;
   color: var(--on-primary);
   box-shadow:
-    0 0 0 4px rgb(var(--glass-bg), 0.3),
+    0 0 0 4px rgb(var(--glass-bg) / 30%),
     0 0 16px rgb(var(--primary-rgb) / 35%);
   position: relative;
   z-index: 1;
@@ -542,7 +542,7 @@ body {
   .c-timeline__item:hover & {
     transform: scale(1.12);
     box-shadow:
-      0 0 0 5px rgb(var(--glass-bg), 0.4),
+      0 0 0 5px rgb(var(--glass-bg) / 40%),
       0 0 24px rgb(var(--primary-rgb) / 50%);
   }
 }
@@ -551,7 +551,7 @@ body {
 .c-timeline__card {
   flex: 1;
   min-width: 0;
-  background: rgb(var(--glass-bg), 0.18);
+  background: rgb(var(--glass-bg) / 18%);
   border: 1px solid rgb(var(--white-rgb) / 8%);
   border-radius: var(--radius);
   padding: 1.25rem 1.4rem;
@@ -665,7 +665,7 @@ body {
   flex-wrap: wrap;
   gap: 0.75rem;
   padding: 1.2rem 1.4rem;
-  background: rgb(var(--glass-bg), 0.12);
+  background: rgb(var(--glass-bg) / 12%);
   border: 1px solid rgb(var(--white-rgb) / 7%);
   border-radius: var(--radius);
   transition: border-color 0.25s ease;
@@ -864,7 +864,7 @@ body {
     gap: 0.8rem;
     padding: 0.85rem 1rem;
     border-radius: var(--radius-sm);
-    background: rgb(var(--glass-bg), 0.14);
+    background: rgb(var(--glass-bg) / 14%);
     border: 1px solid rgb(var(--white-rgb) / 6%);
     transition:
       transform 0.2s ease,
